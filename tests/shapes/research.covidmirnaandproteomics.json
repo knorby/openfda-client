@@ -5,7 +5,7 @@
       "olink_id": "string",
       "protein_symbol": "string",
       "uni_prot_id": "string",
-      "value": "number"
+      "value": "mixed"
     }
   ],
   "qc_control": "string",

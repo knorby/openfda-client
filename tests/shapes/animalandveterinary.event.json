@@ -1,13 +1,12 @@
 {
   "animal": {
     "age": {
-      "max": "string",
       "min": "string",
       "qualifier": "string",
       "unit": "string"
     },
     "breed": {
-      "breed_component": "mixed",
+      "breed_component": "string",
       "is_crossbred": "string"
     },
     "female_animal_physiological_status": "string",
@@ -15,7 +14,6 @@
     "reproductive_status": "string",
     "species": "string",
     "weight": {
-      "max": "string",
       "min": "string",
       "qualifier": "string",
       "unit": "string"
@@ -45,17 +43,14 @@
         "numerator_unit": "string"
       },
       "first_exposure_date": "string",
-      "frequency_of_administration": {
-        "unit": "string",
-        "value": "string"
-      },
       "last_exposure_date": "string",
+      "lot_expiration": "string",
       "lot_number": "string",
       "manufacturer": {
         "name": "string",
         "registration_number": "string"
       },
-      "off_label_use": ["string"],
+      "off_label_use": "string",
       "previous_ae_to_drug": "string",
       "previous_exposure_to_drug": "string",
       "route": "string",
@@ -101,6 +96,7 @@
   },
   "report_id": "string",
   "serious_ae": "string",
+  "time_between_exposure_and_onset": "string",
   "treated_for_ae": "string",
   "type_of_information": "string",
   "unique_aer_id_number": "string"

@@ -1,6 +1,6 @@
 ## Endpoint discovery
 ```text
-discover-endpoints: 31 candidate endpoint(s) from download.json (last_updated 2026-11-20)
+discover-endpoints: 31 candidate endpoint(s) from download.json (last_updated 2026-11-27)
   ALIVE  animalandveterinary/event
   ALIVE  cosmetic/event
   ALIVE  device/510k
@@ -71,78 +71,68 @@ OK    transparency/crl
 capture-shapes --check: DRIFT DETECTED in 10 endpoint(s):
 
 animalandveterinary/event: fields ADDED (types may be stale):
+  animal.breed.breed_component: string
+  drug[].off_label_use: string
+  drug[].lot_expiration: string
+  time_between_exposure_and_onset: string
+animalandveterinary/event: fields REMOVED (possible breaking change):
+  animal.age.max: string
   animal.breed.breed_component: mixed
   animal.weight.max: string
-  drug[].last_exposure_date: string
-  drug[].previous_ae_to_drug: string
   drug[].frequency_of_administration.unit: string
   drug[].frequency_of_administration.value: string
   drug[].off_label_use[]: string
-  reaction[].accuracy: string
-  reaction[].number_of_animals_affected: string
-animalandveterinary/event: fields REMOVED (possible breaking change):
-  animal.breed.breed_component: string
-  drug[].off_label_use: string
-  drug[].product_ndc: string
-device/registrationlisting: fields ADDED (types may be stale):
-  proprietary_name[]: mixed
-device/registrationlisting: fields REMOVED (possible breaking change):
-  proprietary_name[]: string
 device/udi: fields ADDED (types may be stale):
+  identifiers[].package_status: string
+  identifiers[].package_type: string
+  identifiers[].quantity_per_package: string
+  identifiers[].unit_of_use_id: string
+  device_sizes[].text: string
+device/udi: fields REMOVED (possible breaking change):
+  device_sizes[].unit: string
+  device_sizes[].value: string
+  premarket_submissions[].submission_number: string
+  premarket_submissions[].supplement_number: string
   storage[].high.unit: string
   storage[].high.value: string
   storage[].low.unit: string
   storage[].low.value: string
   storage[].type: string
-device/udi: fields REMOVED (possible breaking change):
-  customer_contacts[].ext: string
-  commercial_distribution_end_date: string
-drug/drugsfda: fields REMOVED (possible breaking change):
+drug/drugsfda: fields ADDED (types may be stale):
   openfda.nui[]: string
-  openfda.pharm_class_cs[]: string
   openfda.pharm_class_epc[]: string
-drug/ndc: fields REMOVED (possible breaking change):
-  brand_name_suffix: string
+drug/ndc: fields ADDED (types may be stale):
   openfda.pharm_class_cs[]: string
+  brand_name_suffix: string
+drug/shortages: fields ADDED (types may be stale):
+  openfda.nui[]: string
+  openfda.pharm_class_epc[]: string
   openfda.pharm_class_moa[]: string
-food/event: fields ADDED (types may be stale):
-  date_started: mixed
-food/event: fields REMOVED (possible breaking change):
-  date_started: null
-other/nsde: fields ADDED (types may be stale):
+  openfda.pharm_class_cs[]: string
+drug/shortages: fields REMOVED (possible breaking change):
+  availability: string
+  shortage_reason: string
+other/nsde: fields REMOVED (possible breaking change):
   billing_unit: string
+  reactivation_date: string
 other/substance: fields ADDED (types may be stale):
-  names[].domains[]: string
-  relationships[].comments: string
-other/substance: fields REMOVED (possible breaking change):
-  relationships[].amount.average: number
-  relationships[].amount.units: string
   relationships[].references[]: string
-  relationships[].interaction_type: string
-  relationships[].qualification: string
-  modifications.structural_modifications[].extent: string
-  modifications.structural_modifications[].location_type: string
-  modifications.structural_modifications[].molecular_fragment.linking_id: string
-  modifications.structural_modifications[].molecular_fragment.name: string
-  modifications.structural_modifications[].molecular_fragment.ref_pname: string
-  modifications.structural_modifications[].molecular_fragment.refuuid: string
-  modifications.structural_modifications[].molecular_fragment.substance_class: string
-  modifications.structural_modifications[].molecular_fragment.unii: string
-  modifications.structural_modifications[].molecular_fragment.uuid: string
-  modifications.structural_modifications[].residue_modified: string
-  modifications.structural_modifications[].sites[].residue_index: number
-  modifications.structural_modifications[].sites[].subunit_index: number
-  modifications.structural_modifications[].structural_modification_type: string
-  modifications.structural_modifications[].uuid: string
   protein.disulfide_links[].sites[].residue_index: number
   protein.disulfide_links[].sites[].subunit_index: number
   protein.glycosylation.glycosylation_type: string
   protein.glycosylation.n_glycosylation_sites[].residue_index: number
   protein.glycosylation.n_glycosylation_sites[].subunit_index: number
+other/substance: fields REMOVED (possible breaking change):
+  protein.sequence_origin: string
+  relationships[].comments: string
 research/covidmirnaandproteomics: fields ADDED (types may be stale):
-  proteins[].value: number
-research/covidmirnaandproteomics: fields REMOVED (possible breaking change):
   proteins[].value: mixed
-research/tobaccoharmmenthol: fields ADDED (types may be stale):
+research/covidmirnaandproteomics: fields REMOVED (possible breaking change):
+  proteins[].value: number
+research/tobaccoharmmenthol: fields REMOVED (possible breaking change):
   current_use.pouches: string
+transparency/crl: fields ADDED (types may be stale):
+  approver_name: mixed
+transparency/crl: fields REMOVED (possible breaking change):
+  approver_name: string
 ```
