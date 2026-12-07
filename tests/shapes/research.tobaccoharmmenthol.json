@@ -50,7 +50,6 @@
   "current_use": {
     "cigarillos": "string",
     "cigars": "string",
-    "pouches": "string",
     "smokeless": "string",
     "vape": "string"
   },

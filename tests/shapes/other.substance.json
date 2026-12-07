@@ -74,13 +74,29 @@
     }
   ],
   "protein": {
+    "disulfide_links": [
+      {
+        "sites": [
+          {
+            "residue_index": "number",
+            "subunit_index": "number"
+          }
+        ]
+      }
+    ],
     "glycosylation": {
+      "glycosylation_type": "string",
+      "n_glycosylation_sites": [
+        {
+          "residue_index": "number",
+          "subunit_index": "number"
+        }
+      ],
       "uuid": "string"
     },
     "protein_sub_type": "string",
     "protein_type": "string",
     "references": ["string"],
-    "sequence_origin": "string",
     "sequence_type": "string",
     "subunits": [
       {
@@ -107,7 +123,7 @@
       "amount": {
         "uuid": "string"
       },
-      "comments": "string",
+      "references": ["string"],
       "related_substance": {
         "linking_id": "string",
         "name": "string",
