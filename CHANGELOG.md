@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3
+
+### Patch Changes
+
+- bfeab03: chore: refresh openFDA endpoint shape snapshots after API drift
+
 ## 0.2.2
 
 ### Patch Changes
