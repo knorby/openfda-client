@@ -19,10 +19,6 @@
   "openfda": {
     "is_original_packager": ["boolean"],
     "manufacturer_name": ["string"],
-    "nui": ["string"],
-    "pharm_class_cs": ["string"],
-    "pharm_class_epc": ["string"],
-    "pharm_class_pe": ["string"],
     "rxcui": ["string"],
     "spl_set_id": ["string"],
     "unii": ["string"],
@@ -36,7 +32,6 @@
       "sample": "boolean"
     }
   ],
-  "pharm_class": ["string"],
   "product_id": "string",
   "product_ndc": "string",
   "product_type": "string",

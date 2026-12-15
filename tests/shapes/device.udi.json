@@ -1,6 +1,7 @@
 {
   "brand_name": "string",
   "catalog_number": "string",
+  "commercial_distribution_end_date": "string",
   "commercial_distribution_status": "string",
   "company_name": "string",
   "customer_contacts": [
@@ -14,7 +15,9 @@
   "device_sizes": [
     {
       "text": "string",
-      "type": "string"
+      "type": "string",
+      "unit": "string",
+      "value": "string"
     }
   ],
   "gmdn_terms": [
@@ -35,11 +38,7 @@
     {
       "id": "string",
       "issuing_agency": "string",
-      "package_status": "string",
-      "package_type": "string",
-      "quantity_per_package": "string",
-      "type": "string",
-      "unit_of_use_id": "string"
+      "type": "string"
     }
   ],
   "is_combination_product": "string",
@@ -54,6 +53,12 @@
   "is_single_use": "string",
   "labeler_duns_number": "string",
   "mri_safety": "string",
+  "premarket_submissions": [
+    {
+      "submission_number": "string",
+      "supplement_number": "string"
+    }
+  ],
   "product_codes": [
     {
       "code": "string",

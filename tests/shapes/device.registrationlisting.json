@@ -9,6 +9,7 @@
       "openfda": {
         "device_class": "string",
         "device_name": "string",
+        "k_number": ["string"],
         "medical_specialty_description": "string",
         "regulation_number": "string"
       },
@@ -16,7 +17,7 @@
       "product_code": "string"
     }
   ],
-  "proprietary_name": ["mixed"],
+  "proprietary_name": ["string"],
   "registration": {
     "address_line_1": "string",
     "address_line_2": "string",
