@@ -10,14 +10,12 @@
   "date_report_to_manufacturer": "string",
   "device": [
     {
-      "baseline_510_k__exempt_flag": "string",
-      "baseline_510_k__flag": "string",
-      "baseline_510_k__number": "string",
       "brand_name": "string",
       "catalog_number": "string",
       "combination_product_flag": "string",
       "date_received": "string",
       "date_removed_flag": "string",
+      "date_removed_year": "string",
       "date_returned_to_manufacturer": "string",
       "device_age_text": "string",
       "device_availability": "string",
@@ -27,6 +25,7 @@
       "device_report_product_code": "string",
       "device_sequence_number": "string",
       "generic_name": "string",
+      "implant_date_year": "string",
       "implant_flag": "string",
       "lot_number": "string",
       "manufacturer_d_address_1": "string",
@@ -46,6 +45,7 @@
         "regulation_number": "string"
       },
       "other_id_number": "string",
+      "serviced_by_3rd_party_flag": "string",
       "udi_di": "string",
       "udi_public": "string"
     }
