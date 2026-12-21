@@ -9,7 +9,6 @@
     "package_ndc": ["string"],
     "pharm_class_cs": ["string"],
     "pharm_class_epc": ["string"],
-    "pharm_class_moa": ["string"],
     "product_ndc": ["string"],
     "product_type": ["string"],
     "route": ["string"],
