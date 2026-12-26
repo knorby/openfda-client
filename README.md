@@ -253,10 +253,12 @@ As everywhere in openFDA, a zero-match search surfaces as
 
 `scripts/discover-endpoints.mjs` diffs the client's endpoint registry
 against the live API manifest, and `scripts/capture-shapes.mjs` snapshots
-every endpoint's field skeleton into `tests/shapes/` — together with
-`npm run test:live` these run weekly in the **openFDA API drift** workflow,
-which opens a review PR when FDA adds, removes, or reshapes anything. Run
-them yourself with `npm run drift:check`.
+every endpoint's field skeleton into `tests/shapes/`. A field missing from
+the sample is only reported as removed after an `_exists_` query confirms
+it is absent from the dataset; rate limits or failed checks stop the run as
+inconclusive. Together with `npm run test:live`, these checks run weekly in
+the **openFDA API drift** workflow, which opens a review PR on confirmed
+drift. Run them yourself with `npm run drift:check`.
 
 ## Development
 

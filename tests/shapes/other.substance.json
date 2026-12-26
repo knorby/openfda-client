@@ -12,6 +12,9 @@
   ],
   "definition_level": "string",
   "definition_type": "string",
+  "modifications": {
+    "uuid": "string"
+  },
   "moieties": [
     {
       "atropisomerism": "string",
@@ -39,8 +42,15 @@
   "names": [
     {
       "display_name": "boolean",
+      "domains": ["string"],
       "languages": ["string"],
       "name": "string",
+      "name_orgs": [
+        {
+          "name_org": "string",
+          "uuid": "string"
+        }
+      ],
       "preferred": "boolean",
       "references": ["string"],
       "stdName": "string",
@@ -48,6 +58,56 @@
       "uuid": "string"
     }
   ],
+  "properties": [
+    {
+      "defining": "boolean",
+      "name": "string",
+      "property_type": "string",
+      "type": "string",
+      "uuid": "string",
+      "value": {
+        "average": "number",
+        "non_numeric_value": "string",
+        "type": "string",
+        "units": "string",
+        "uuid": "string"
+      }
+    }
+  ],
+  "protein": {
+    "disulfide_links": [
+      {
+        "sites": [
+          {
+            "residue_index": "number",
+            "subunit_index": "number"
+          }
+        ]
+      }
+    ],
+    "glycosylation": {
+      "glycosylation_type": "string",
+      "n_glycosylation_sites": [
+        {
+          "residue_index": "number",
+          "subunit_index": "number"
+        }
+      ],
+      "uuid": "string"
+    },
+    "protein_sub_type": "string",
+    "protein_type": "string",
+    "references": ["string"],
+    "sequence_type": "string",
+    "subunits": [
+      {
+        "sequence": "string",
+        "subunit_index": "number",
+        "uuid": "string"
+      }
+    ],
+    "uuid": "string"
+  },
   "references": [
     {
       "citation": "string",
@@ -56,6 +116,25 @@
       "public_domain": "boolean",
       "tags": ["string"],
       "url": "string",
+      "uuid": "string"
+    }
+  ],
+  "relationships": [
+    {
+      "amount": {
+        "uuid": "string"
+      },
+      "references": ["string"],
+      "related_substance": {
+        "linking_id": "string",
+        "name": "string",
+        "ref_pname": "string",
+        "refuuid": "string",
+        "substance_class": "string",
+        "unii": "string",
+        "uuid": "string"
+      },
+      "type": "string",
       "uuid": "string"
     }
   ],

@@ -85,6 +85,37 @@ describe("drift CLI exit status", () => {
     expect(result.status, result.stderr).toBe(1);
     expect(result.stderr).toContain("probe for");
   });
+
+  it("keeps a sparse field that the sample misses but an existence query finds", () => {
+    const result = runDrift("capture-shapes", "sparse-field");
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stderr).not.toContain("DRIFT DETECTED");
+  });
+
+  it("queries nested sparse fields by their full API path", () => {
+    const result = runDrift("capture-shapes", "nested-sparse-field");
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stderr).not.toContain("DRIFT DETECTED");
+  });
+
+  it("reports removal only when the existence query finds no records", () => {
+    const result = runDrift("capture-shapes", "removed-field");
+    expect(result.status, result.stderr).toBe(2);
+    expect(result.stderr).toContain("shortage_reason");
+    expect(result.stderr).toContain("fields REMOVED");
+  });
+
+  it("returns one when removal verification is rate limited", () => {
+    const result = runDrift("capture-shapes", "verification-rate-limited");
+    expect(result.status, result.stderr).toBe(1);
+    expect(result.stderr).not.toContain("DRIFT DETECTED");
+  });
+
+  it("does not retype a field solely because sampled values are null", () => {
+    const result = runDrift("capture-shapes", "nullable-field");
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stderr).not.toContain("DRIFT DETECTED");
+  });
 });
 
 it("gates drift PRs on explicit drift status and captures diagnostic stderr", () => {

@@ -9,6 +9,7 @@
   "brand_name": "string",
   "brand_name_base": "string",
   "brand_name_suffix": "string",
+  "dea_schedule": "string",
   "dosage_form": "string",
   "finished": "boolean",
   "generic_name": "string",
@@ -32,6 +33,7 @@
       "sample": "boolean"
     }
   ],
+  "pharm_class": ["string"],
   "product_id": "string",
   "product_ndc": "string",
   "product_type": "string",
