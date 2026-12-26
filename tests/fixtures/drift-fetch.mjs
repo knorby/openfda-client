@@ -21,7 +21,62 @@ function example(shape, alternate = false) {
 }
 
 globalThis.fetch = async (input) => {
-  const pathname = new URL(input).pathname;
+  const url = new URL(input);
+  const pathname = url.pathname;
+  const scenario = process.env.DRIFT_SCENARIO ?? "none";
+  const search = url.searchParams.get("search");
+  const shortagesPath = "/drug/shortages.json";
+
+  if (search?.startsWith("_exists_:")) {
+    const field = search.slice("_exists_:".length);
+    if (
+      scenario === "sparse-field" &&
+      pathname === shortagesPath &&
+      field === "shortage_reason"
+    ) {
+      return Response.json({
+        meta: { results: { total: 469 } },
+        results: [{ shortage_reason: "Other" }],
+      });
+    }
+    if (
+      scenario === "nested-sparse-field" &&
+      pathname === shortagesPath &&
+      field === "openfda.pharm_class_epc"
+    ) {
+      return Response.json({
+        meta: { results: { total: 205 } },
+        results: [{ openfda: { pharm_class_epc: ["Antihistamine"] } }],
+      });
+    }
+    if (
+      scenario === "removed-field" &&
+      pathname === shortagesPath &&
+      field === "shortage_reason"
+    ) {
+      return Response.json(
+        { error: { code: "NOT_FOUND", message: "No matches found!" } },
+        { status: 404 },
+      );
+    }
+    if (
+      scenario === "verification-rate-limited" &&
+      pathname === shortagesPath &&
+      field === "shortage_reason"
+    ) {
+      return Response.json(
+        { error: { code: "TOO_MANY_REQUESTS" } },
+        { status: 429 },
+      );
+    }
+    return Response.json(
+      {
+        error: { code: "SERVER_ERROR", message: "unexpected existence query" },
+      },
+      { status: 500 },
+    );
+  }
+
   if (pathname === "/download.json") {
     if (process.env.DRIFT_SCENARIO === "manifest-unavailable") {
       return Response.json(
@@ -65,8 +120,28 @@ globalThis.fetch = async (input) => {
   ) {
     return Response.json({ meta: {}, results: records }, { status: 500 });
   }
-  if (process.env.DRIFT_SCENARIO === "shape-change" && path === "drug/label") {
+  if (scenario === "shape-change" && path === "drug/label") {
     records[0].new_field = "drift";
+  }
+  if (
+    ["sparse-field", "removed-field", "verification-rate-limited"].includes(
+      scenario,
+    ) &&
+    path === "drug/shortages"
+  ) {
+    for (const record of records) {
+      delete record.shortage_reason;
+    }
+  }
+  if (scenario === "nested-sparse-field" && path === "drug/shortages") {
+    for (const record of records) {
+      delete record.openfda.pharm_class_epc;
+    }
+  }
+  if (scenario === "nullable-field" && path === "drug/shortages") {
+    for (const record of records) {
+      record.shortage_reason = null;
+    }
   }
   return Response.json({ meta: {}, results: records });
 };

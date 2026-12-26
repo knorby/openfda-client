@@ -43,7 +43,10 @@ surface: `search`/`count`/`limit`/`skip`/`sort`):
   endpoint; `scripts/capture-shapes.mjs` regenerates/diffs them (comparison is
   semantic; serialization recursively sorts object keys for stable diffs, and
   the capture script reformats output with Biome after writing, so regenerated
-  snapshots always pass `npm run lint`). The weekly `api-drift` GitHub
+  snapshots always pass `npm run lint`). Sample absence is never treated as a
+  field removal: missing snapshot branches are verified with `_exists_`
+  searches, and null values do not force type widening. Verification errors
+  or rate limits are inconclusive (exit 1), not drift. The weekly `api-drift` GitHub
   workflow opens a review PR on drift, carrying a fixed
   `.changeset/openfda-drift.md` patch bump — **never auto-merge drift PRs**;
   a human checks the diff against the field references. Merging the drift PR
