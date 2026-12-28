@@ -1,5 +1,26 @@
 {
   "age": "number",
+  "housekeeping_gene_controls": [
+    {
+      "name": "string",
+      "processed_value": "number",
+      "raw_value": "number"
+    }
+  ],
+  "mirnas": [
+    {
+      "name": "string",
+      "processed_value": "number",
+      "raw_value": "number"
+    }
+  ],
+  "plant_gene_controls": [
+    {
+      "name": "string",
+      "raw_value": "number"
+    }
+  ],
+  "positive_control": "number",
   "proteins": [
     {
       "olink_id": "string",

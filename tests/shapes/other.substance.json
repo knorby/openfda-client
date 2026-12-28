@@ -12,7 +12,49 @@
   ],
   "definition_level": "string",
   "definition_type": "string",
+  "mixture": {
+    "components": [
+      {
+        "references": ["null"],
+        "substance": {
+          "linking_id": "string",
+          "name": "string",
+          "ref_pname": "string",
+          "refuuid": "string",
+          "substance_class": "string",
+          "uuid": "string"
+        },
+        "type": "string",
+        "uuid": "string"
+      }
+    ],
+    "references": ["string"],
+    "uuid": "string"
+  },
   "modifications": {
+    "structural_modifications": [
+      {
+        "extent": "string",
+        "location_type": "string",
+        "molecular_fragment": {
+          "linking_id": "string",
+          "name": "string",
+          "ref_pname": "string",
+          "refuuid": "string",
+          "substance_class": "string",
+          "unii": "string",
+          "uuid": "string"
+        },
+        "sites": [
+          {
+            "residue_index": "number",
+            "subunit_index": "number"
+          }
+        ],
+        "structural_modification_type": "string",
+        "uuid": "string"
+      }
+    ],
     "uuid": "string"
   },
   "moieties": [
